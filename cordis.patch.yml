@@ -1,0 +1,5 @@
+- id: ui-workspace
+  disabled: true
+- insert:
+    - id: sidebar-fold
+      name: '@todrink/dsh-better-sidebar-fold'

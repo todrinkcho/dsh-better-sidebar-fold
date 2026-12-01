@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar fold",
+    "description": "Shows the three most recently used workspaces and three sessions each by default; everything else folds behind a “Show N more” row. Replaces the built-in workspace browser."
+  }
+}

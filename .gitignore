@@ -1,0 +1,17 @@
+node_modules/
+*.log
+*.bak-*
+*.rename-backup-*
+_backup/
+.memory/
+.DS_Store
+Thumbs.db
+
+# Generated and local rollback artifacts. The repository carries the current
+# build (lib/client.js) only; rebuild with `node scripts/build.mjs` after a
+# source change, and keep local rollback copies out of version control.
+lib/client.js.next
+lib/client.js.prev
+lib/client.js.legacy
+lib/client.js.rejected-*
+vendor/client.pristine.js

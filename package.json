@@ -1,0 +1,91 @@
+{
+  "name": "@todrink/dsh-better-sidebar-fold",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Collapsible sidebar list: three recent workspaces (three sessions each), expand-all rows, a global pinned section for sessions, pin-able workspaces, and the nearest visible workspace row raises folded-away session status dots (amber waiting > green done > running spinner). Source fork of @deepseek-ai/dsh-client-ui-workspace, built with esbuild.",
+  "license": "MIT",
+  "author": {
+    "name": "todrink",
+    "url": "https://github.com/todrinkcho"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/todrinkcho/dsh-better-sidebar-fold.git"
+  },
+  "homepage": "https://github.com/todrinkcho/dsh-better-sidebar-fold#readme",
+  "bugs": {
+    "url": "https://github.com/todrinkcho/dsh-better-sidebar-fold/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "sidebar",
+    "workspaces",
+    "sessions",
+    "pin",
+    "collapse",
+    "ui"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-hidden-dots.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "rollback": "node scripts/deploy.mjs --rollback"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "UPSTREAM.md",
+    "vendor/LICENSE",
+    "vendor/README.md",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.css",
+    "src/**/*.md",
+    "scripts/build.mjs",
+    "scripts/deploy.mjs",
+    "scripts/test-hidden-dots.mjs",
+    "scripts/lib/harness.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remote-access",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-shortcuts",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  },
+  "devDependencies": {
+    "clsx": "^2.1.1",
+    "esbuild": "^0.25.0"
+  }
+}
