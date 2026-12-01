@@ -7,6 +7,32 @@
 - GitHub：<https://github.com/todrinkcho/dsh-better-sidebar-fold>
 - 仓库只跟踪源码、脚本、文档和**当前**构建产物 `lib/client.js`；`.legacy` / `.prev` / `.next` 与 `vendor/client.pristine.js` 是本地回滚/对照副本，已在 `.gitignore` 里。克隆后如需重建：`npm install && node scripts/build.mjs`。
 
+## 安装影响、风险与恢复（给使用者）
+
+**它会改变什么**
+
+- bundle patch 把官方左侧栏的 `ui-workspace` 行置为 `disabled: true`，插入本包；官方工作区组件不再运行，同一时间只能有一个接管者。
+- 客户端接管 `sidebar.workspaces` 槽位，并注册 `uiWorkspace` 服务、会话行 action 槽、右键菜单项、快捷键、重命名/归档对话框、工作区选择器和 8 语言文案。官方原有的新建、打开、重命名、分叉、归档、搜索、工作区增删改、拖拽、目录选择都保留，只改变列表的折叠、置顶和状态点呈现。
+- 视图状态只存本机 localStorage（`dsh.workspace.view.v5`：展开、手动顺序、归档过滤、置顶工作区），不跨设备；Host 的会话置顶/归档仍是全局的。
+- Host 半边是空 `apply`；不联网、不读文件、不起后台任务、没有 `postinstall`/`prepare` 安装脚本。只有你点按钮时才调用 DSH 原有的 Host 接口。
+
+**主要风险**
+
+| 风险 | 说明 | 怎么规避/恢复 |
+|---|---|---|
+| 加载失败（影响最大） | 本包完整接管 `sidebar.workspaces` 并注册 `uiWorkspace`；bundle 在启动时加载/求值失败时没有官方后备 UI，依赖 `uiWorkspace` 的插件可能停在 pending，严重时 DSH Web 起不来（本机历史上两次 web-boot 崩溃就是这条链） | 用 `node scripts/build.mjs` 产出的、通过 `test-hidden-dots.mjs` 的产物；升级 DSH 后先验证再装；出问题按下面「卸载」处理 |
+| 版本耦合 | 服务名、slot 契约、模块表 id 都对着 DSH `0.2.2-rc.5`；`engines.dsh` 声明为 `>=0.2.2-rc.5 <0.3.0`，明显不兼容的版本会被安装器挡住 | 升级 DSH 前看 `UPSTREAM.md` 的同步步骤，不要直接套新版本 |
+| 与其它侧栏接管者互斥 | 另一个插件若也接管 `sidebar.workspaces`（完整替换侧栏类），会重复注册或后加载覆盖 | 同一 profile 只启用一个侧栏实现 |
+| DOM 级插件不适配 | 通过 slot 扩展的插件正常；直接按官方组件 class/DOM 找节点的插件可能失效，因为本包 CSS module 类名是构建时哈希的 | 装前确认对方通过 slot 而不是 DOM 扩展 |
+| 行为变化≠数据风险 | 会话会被折进「展开其余」、置顶会话从原分组移到顶部；不会自动归档/删除任何东西，写操作仍走 DSH 原有接口 | 用顶部「置顶」区块和状态点找回；本插件不新增破坏性动作 |
+
+**卸载/恢复**
+
+1. 用 `plugin_manager` 移除本 bundle，重启 DSH；
+2. 若左侧栏空了，检查 profile 的 `cordis.patch.yml` 是否还残留 `disabled: ui-workspace`（正常移除 patch 层会恢复官方行；残留就手工删掉这两行）；
+3. `link:` 安装还要清 `node_modules` 里的 junction，再重启；
+4. 视图状态留在 localStorage，官方 UI 会读回展开/手动顺序，无危害；会话置顶是 Host 全局的，卸载后官方 UI 仍显示为置顶。
+
 ## 为什么是「替换」而不是「加装饰」
 
 `sidebar.workspaces` 是 `single` 类型的 slot，整个浏览区（工具条、搜索、分组列表、行菜单、拖拽、新建/重命名/删除工作区、归档、置顶、fork、toast）都由 `@deepseek-ai/dsh-client-ui-workspace` 的一个组件提供。这个包没有给「显示上限 / 默认折叠」留扩展点或配置项，所以本插件以新包名（`@todrink/dsh-better-sidebar-fold`）接管同一个 slot：
