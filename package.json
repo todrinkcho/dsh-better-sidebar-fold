@@ -1,7 +1,6 @@
 {
   "name": "@todrink/dsh-better-sidebar-fold",
   "version": "0.6.1",
-  "private": true,
   "type": "module",
   "description": "Collapsible sidebar list: three recent workspaces (three sessions each), expand-all rows, a global pinned section for sessions, pin-able workspaces, and the nearest visible workspace row raises folded-away session status dots (amber waiting > green done > running spinner). Source fork of @deepseek-ai/dsh-client-ui-workspace, built with esbuild.",
   "license": "MIT",
@@ -91,5 +90,9 @@
   "devDependencies": {
     "clsx": "^2.1.1",
     "esbuild": "^0.25.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   }
 }

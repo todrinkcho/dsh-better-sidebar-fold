@@ -7,6 +7,18 @@
 - GitHub：<https://github.com/todrinkcho/dsh-better-sidebar-fold>
 - 仓库只跟踪源码、脚本、文档和**当前**构建产物 `lib/client.js`；`.legacy` / `.prev` / `.next` 与 `vendor/client.pristine.js` 是本地回滚/对照副本，已在 `.gitignore` 里。克隆后如需重建：`npm install && node scripts/build.mjs`。
 
+## 安装（npm）
+
+0.6.1 起也发到了 npm，Mac / Windows / Linux 同一套：
+
+```bash
+dsh plugin --profile desktop add @todrink/dsh-better-sidebar-fold@0.6.1
+```
+
+或在 DSH 的 **插件 → 添加插件** 里填包名，装完 **完全退出并重启** DSH。也可以继续用源码目录 link 安装。
+
+macOS 上它和 Windows 走同一个 Web 客户端，没有平台专属代码；但本包强耦合 DSH `0.2.2-rc.5` 的 slot / 服务名，升级 DSH 后先看 `UPSTREAM.md` 再装。若重启后左侧栏空白，先移除本 bundle 并检查 profile 的 `cordis.patch.yml` 是否残留 `ui-workspace: disabled: true`。
+
 ## 安装影响、风险与恢复（给使用者）
 
 **它会改变什么**
